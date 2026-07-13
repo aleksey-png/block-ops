@@ -1,0 +1,10 @@
+{
+  "volume": {
+    "master": 80,
+    "sfx": 70,
+    "music": 50
+  },
+  "sensitivity": 8,
+  "quality": "medium",
+  "language": "ru"
+}

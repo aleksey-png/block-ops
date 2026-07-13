@@ -1,0 +1,17 @@
+[
+  {"id":1,"title":"ПРОБУЖДЕНИЕ","floor":0,"enemies":[{"type":"zombie","count":5}],"objective":"kill_all"},
+  {"id":2,"title":"ПЕРВЫЙ ЭТАЖ","floor":1,"enemies":[{"type":"zombie","count":6},{"type":"soldier","count":1}],"objective":"kill_all"},
+  {"id":3,"title":"ТЁМНЫЕ КОРИДОРЫ","floor":2,"enemies":[{"type":"zombie","count":6},{"type":"zombie_fast","count":3}],"objective":"kill_all"},
+  {"id":4,"title":"АРСЕНАЛ","floor":3,"enemies":[{"type":"soldier","count":4},{"type":"soldier_elite","count":1}],"objective":"kill_all"},
+  {"id":5,"title":"ЛАБОРАТОРИЯ","floor":4,"enemies":[{"type":"zombie_mutant","count":3},{"type":"scientist_zombie","count":4}],"objective":"kill_all"},
+  {"id":6,"title":"КРЫША","floor":5,"enemies":[{"type":"zombie","count":8},{"type":"soldier_elite","count":2}],"objective":"kill_all"},
+  {"id":7,"title":"СВЕЖИЙ ВОЗДУХ","floor":6,"enemies":[{"type":"zombie_flying","count":4},{"type":"zombie","count":6}],"objective":"kill_all"},
+  {"id":8,"title":"ПОДЗЕМЕЛЬЕ","floor":0,"enemies":[{"type":"zombie_heavy","count":4},{"type":"zombie_mutant","count":2},{"type":"soldier","count":2}],"objective":"kill_all"},
+  {"id":9,"title":"ЗАСАДА","floor":1,"enemies":[{"type":"soldier","count":6},{"type":"sniper_enemy","count":2}],"objective":"kill_all"},
+  {"id":10,"title":"ЭВАКУАЦИЯ","floor":1,"enemies":[{"type":"zombie","count":10},{"type":"zombie_heavy","count":3},{"type":"soldier","count":2}],"objective":"kill_all"},
+  {"id":11,"title":"ПРЕДАТЕЛЬСТВО","floor":1,"enemies":[{"type":"soldier","count":5},{"type":"sniper_enemy","count":2},{"type":"soldier_elite","count":1}],"objective":"kill_all"},
+  {"id":12,"title":"ОДИН","floor":-1,"enemies":[{"type":"zombie","count":12},{"type":"zombie_mutant","count":3},{"type":"zombie_heavy","count":2}],"objective":"kill_all"},
+  {"id":13,"title":"СЕРДЦЕ ЗАРАЗЫ","floor":0,"enemies":[{"type":"zombie_mutant","count":5},{"type":"zombie_heavy","count":4},{"type":"boss_guard","count":2}],"objective":"kill_all"},
+  {"id":14,"title":"ФИНАЛЬНЫЙ БОЙ","floor":0,"enemies":[],"objective":"boss_defeated","boss":true},
+  {"id":15,"title":"РАССВЕТ","floor":6,"enemies":[],"objective":"none"}
+]

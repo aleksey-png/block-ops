@@ -1,0 +1,104 @@
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Courier New',monospace;color:#ccc;touch-action:none}
+#gameCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;touch-action:none}
+
+#loadingScreen{position:fixed;inset:0;z-index:9999;background:#0a0a0a;display:flex;align-items:center;justify-content:center}
+.loading-content{text-align:center}
+.loading-content h1{font-size:3rem;color:#ddd;text-shadow:0 0 20px #c33;letter-spacing:6px;margin-bottom:20px}
+.loading-content h1 .accent{color:#c33}
+.loading-content p{color:#666;margin-bottom:10px}
+.loading-bar{width:200px;height:6px;background:#222;border:1px solid #444;margin:10px auto;border-radius:3px;overflow:hidden}
+.loading-fill{width:0%;height:100%;background:linear-gradient(90deg,#c33,#f44);transition:width .3s}
+
+#mainMenu{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center}
+.menu-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0a0000,#1a0808,#0a0a0a)}
+.menu-content{position:relative;z-index:1;text-align:center;padding:20px}
+.game-title{font-size:3.5rem;font-weight:900;color:#ddd;text-shadow:0 0 30px #c33;letter-spacing:4px}
+.game-title .accent{color:#c33}
+.subtitle{font-size:0.8rem;color:#555;letter-spacing:10px;margin-bottom:30px}
+.menu-buttons{display:flex;flex-direction:column;gap:10px;align-items:center}
+.menu-btn{background:rgba(180,40,40,0.12);border:2px solid #c33;color:#ddd;padding:12px 32px;font-size:0.9rem;font-family:inherit;cursor:pointer;letter-spacing:2px;min-width:200px;transition:all .2s;border-radius:2px}
+.menu-btn:hover,.menu-btn:active{background:rgba(200,50,50,0.35);text-shadow:0 0 8px #f44}
+.menu-btn.primary{background:rgba(200,40,40,0.25);border-color:#f44;font-size:1rem}
+.menu-footer{margin-top:30px;font-size:0.65rem;color:#444;letter-spacing:3px}
+
+.panel-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.85)}
+.panel-content{position:relative;z-index:1;background:#111;border:1px solid #333;padding:24px;border-radius:4px;min-width:280px;max-width:90vw;text-align:center;max-height:80vh;overflow-y:auto}
+.panel-content h2{color:#c33;margin-bottom:16px;letter-spacing:3px;font-size:1.2rem}
+.setting-row{display:flex;justify-content:space-between;align-items:center;margin:10px 0;gap:10px}
+.setting-row label{font-size:0.8rem;color:#999;white-space:nowrap}
+.setting-row input[type=range]{flex:1;accent-color:#c33}
+.setting-row select{background:#222;color:#ccc;border:1px solid #444;padding:4px 8px;font-family:inherit}
+
+.scroll-list{max-height:300px;overflow-y:auto;text-align:left}
+.skill-item,.ach-item{display:flex;align-items:center;gap:8px;padding:8px;margin:4px 0;background:#1a1a1a;border:1px solid #333;border-radius:2px;cursor:pointer}
+.skill-item:hover,.ach-item:hover{border-color:#c33}
+.skill-name{font-size:0.8rem;color:#ddd;flex:1}
+.skill-level{font-size:0.8rem;color:#f80}
+.skill-desc{font-size:0.65rem;color:#666}
+.ach-item.unlocked{border-color:#555}
+.ach-icon{font-size:1.2rem;width:30px;text-align:center}
+.skill-header{display:flex;justify-content:space-between;font-size:0.8rem;color:#888;margin-bottom:8px}
+
+#dialogueBox{position:fixed;bottom:15%;left:50%;transform:translateX(-50%);z-index:80;background:rgba(0,0,0,0.85);border:2px solid #c33;padding:16px 24px;min-width:280px;max-width:90vw;border-radius:4px;cursor:pointer}
+.dialogue-speaker{color:#f80;font-size:0.8rem;margin-bottom:6px;letter-spacing:2px}
+.dialogue-text{color:#ddd;font-size:0.85rem;line-height:1.5}
+
+#hud{position:fixed;inset:0;z-index:50;pointer-events:none}
+.hud-top{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:8px;align-items:flex-start}
+.hud-bars{display:flex;flex-direction:column;gap:3px}
+.hud-bar-row{display:flex;align-items:center;gap:4px}
+.bar-label{font-size:0.55rem;color:#777;width:16px}
+.hud-bar-bg{width:90px;height:6px;background:rgba(0,0,0,0.6);border:1px solid #444;border-radius:2px;overflow:hidden}
+.hud-bar{height:100%;border-radius:1px;transition:width .3s}
+.health-bar{background:linear-gradient(90deg,#a00,#f44);width:100%}
+.armor-bar{background:linear-gradient(90deg,#338,#44f);width:0%}
+.stamina-bar{background:linear-gradient(90deg,#484,#8f8);width:100%}
+.xp-bar{background:linear-gradient(90deg,#a80,#fc0);width:0%}
+.bar-val{font-size:0.55rem;color:#aaa;width:24px;text-align:right}
+.hud-minimap{margin-left:auto;border:1px solid #444;background:rgba(0,0,0,0.5);flex-shrink:0}
+#minimapCanvas{display:block;width:100px;height:100px}
+
+.hud-bottom{position:absolute;bottom:8px;left:8px;right:8px;display:flex;align-items:center;gap:8px}
+.hud-ammo{font-size:1.2rem;color:#ddd}
+#ammoCurrent{color:#fff}
+.hud-weapon-icon{width:32px;height:32px;background:rgba(200,40,40,0.25);border:1px solid #c33;display:flex;align-items:center;justify-content:center;font-size:0.9rem;color:#ddd;border-radius:2px}
+.hud-weapon-name{font-size:0.65rem;color:#999}
+.hud-kills{margin-left:auto;font-size:0.7rem;color:#c33}
+.hud-level-bar{width:50px;height:4px;background:rgba(0,0,0,0.5);border:1px solid #555;border-radius:2px;overflow:hidden}
+
+.hud-crosshair{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:22px;color:rgba(255,255,255,0.4);pointer-events:none;text-shadow:0 0 4px rgba(0,0,0,0.8)}
+
+#damageOverlay{position:fixed;inset:0;background:radial-gradient(ellipse,transparent 40%,rgba(180,0,0,0.6));opacity:0;transition:opacity .15s;pointer-events:none;z-index:55}
+#damageOverlay.flash{opacity:1}
+
+#notifications{position:absolute;top:25%;left:50%;transform:translateX(-50%);z-index:60;pointer-events:none;text-align:center}
+.notif{background:rgba(0,0,0,0.75);border:1px solid #c33;padding:6px 14px;font-size:0.75rem;color:#fff;letter-spacing:1px;border-radius:2px;margin-bottom:4px;animation:notifFade 2.5s forwards;white-space:nowrap}
+@keyframes notifFade{0%{opacity:0;transform:translateY(10px)}10%{opacity:1;transform:translateY(0)}80%{opacity:1}100%{opacity:0}}
+
+#controls{position:fixed;inset:0;z-index:60;pointer-events:none;touch-action:none}
+.joystick-zone{position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.06);border:2px solid rgba(255,255,255,0.1);pointer-events:auto;touch-action:none}
+.joystick-zone.left{bottom:25px;left:25px}
+.joystick-zone.right{bottom:25px;right:25px}
+.joystick-knob{position:absolute;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.3);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+
+.mobile-btns{position:absolute;bottom:0;left:0;right:0;padding:8px 12px;display:flex;justify-content:space-between;pointer-events:none;flex-wrap:wrap;gap:5px}
+.mob-btn{pointer-events:auto;width:48px;height:48px;border-radius:50%;background:rgba(180,40,40,0.2);border:2px solid rgba(200,60,60,0.3);color:#ddd;font-size:0.6rem;font-family:inherit;display:flex;align-items:center;justify-content:center;letter-spacing:1px;flex-shrink:0;touch-action:none}
+.mob-btn:active{background:rgba(200,50,50,0.45)}
+.fire-btn{width:64px;height:64px;font-size:0.75rem;background:rgba(220,30,30,0.3);border-color:#f44}
+
+.inv-section{margin:8px 0}
+.inv-section .inv-slot{display:inline-flex;flex-direction:column;align-items:center;width:48px;height:48px;background:#1a1a1a;border:1px solid #333;margin:2px;padding:2px;font-size:0.55rem;color:#888;border-radius:2px;cursor:pointer}
+.inv-slot.equipped{border-color:#c33;color:#ddd}
+.slot-count{font-size:0.5rem;color:#666}
+
+#bossBar{position:fixed;top:50px;left:50%;transform:translateX(-50%);z-index:70;width:200px;pointer-events:none}
+.boss-bar-bg{width:100%;height:8px;background:rgba(0,0,0,0.7);border:1px solid #c33;border-radius:2px;overflow:hidden}
+.boss-bar-fill{width:100%;height:100%;background:linear-gradient(90deg,#a00,#f22);transition:width .3s}
+
+@media(orientation:landscape){
+  .game-title{font-size:2.5rem}
+  .joystick-zone{width:100px;height:100px;bottom:15px}
+  .joystick-zone.left{left:15px}
+  .joystick-zone.right{right:120px}
+}
